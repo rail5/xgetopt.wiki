@@ -93,5 +93,5 @@ if (rem.argc != 0) {
 ## Notes
 
 - The `OptionRemainder` pointers are borrowed; no argv copying is performed.
-- The `--` terminator is handled by GNU `getopt_long()`.
+- The `--` terminator is handled by GNU `getopt_long()`. All arguments after `--` are treated as non-option arguments, and added to `OptionSequence::getNonOptionArguments()`.
 - See **GNU Getopt Notes** for details about `RETURN_IN_ORDER`, option clustering, and global state.

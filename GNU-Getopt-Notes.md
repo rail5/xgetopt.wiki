@@ -54,6 +54,8 @@ When the special token `--` is present:
 - GNU `getopt_long()` treats it as “end of options”.
 - Parsing stops, and `optind` is positioned after the `--`.
 
+In XGetOpt, all arguments after `--` are treated as non-option arguments, and added to `OptionSequence::getNonOptionArguments()`.
+
 ## Error behavior
 
 GNU `getopt_long()` signals errors by returning `'?'` (and sometimes `':'` depending on configuration; XGetOpt does not enable that mode).
