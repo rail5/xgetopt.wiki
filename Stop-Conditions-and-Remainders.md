@@ -46,7 +46,7 @@ Example use: "parse global options, then hand the rest to a subcommand."
 - That first non-option argument is appended to `options.getNonOptionArguments()`.
 - The remainder begins *after* that first non-option argument.
 
-Example use: "capture the subcommand name, then pass the rest to the subcommand parser."
+Example use: "capture the subcommand name, then pass the remainder somewhere else."
 
 ### `BeforeFirstError`
 
