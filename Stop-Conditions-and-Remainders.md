@@ -28,7 +28,7 @@ This is implemented deterministically by capturing the argv index being examined
 
 - Parses until `getopt_long()` returns `-1`.
 - All non-option arguments encountered (RETURN_IN_ORDER) are appended to `OptionSequence::getNonOptionArguments()`.
-- Remainder is empty (`remainder.argc == 0`) or begins at `--` if present.
+- Remainder is empty (`remainder.argc == 0`).
 
 This is what `OptionParser::parse()` uses internally.
 
