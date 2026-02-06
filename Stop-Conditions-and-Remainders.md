@@ -56,6 +56,21 @@ Example use: "capture the subcommand name, then pass the remainder somewhere els
 
 This is useful when you want to try multiple parsers or implement custom error reporting.
 
+## Remainders
+
+The **remainder** after an early-stop parse is given in a simple struct:
+
+```cpp
+struct OptionRemainder {
+	int argc;            // number of remaining argv elements
+	char** argv;        // pointer to the first remaining argv element
+};
+```
+
+It borrows pointers into the original argv array; no copying is performed.
+
+These can be used as normal argv/argc inputs to another parser or program logic.
+
 ## Examples
 
 ### Subcommand-style CLI
