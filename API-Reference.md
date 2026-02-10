@@ -2,7 +2,7 @@
 
 This page describes the public surface of XGetOpt.
 
-If you’re new: start with [**Getting Started**](Getting-Started.md).
+If you’re new: start with [**Getting Started**](Getting-Started).
 
 ## Namespaces
 
@@ -34,7 +34,7 @@ enum StopCondition {
 };
 ```
 
-Used with `OptionParser::parse_until<>()`. See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders.md).
+Used with `OptionParser::parse_until<>()`. See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders).
 
 ## Types
 
@@ -135,4 +135,4 @@ Error behavior:
 
 Thread-safety:
 
-- Not thread-safe due to GNU `getopt` global state. See [**GNU Getopt Notes**](GNU-Getopt-Notes.md).
+- Not thread-safe due to GNU `getopt` global state. See [**GNU Getopt Notes**](GNU-Getopt-Notes).

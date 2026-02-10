@@ -47,4 +47,4 @@ int main(int argc, char* argv[]) {
 
 - XGetOpt is intentionally tied to GNU `getopt_long` semantics.
 - XGetOpt does **not** attempt to be fully portable or Windows-compatible.
-- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See [**GNU Getopt Notes**](GNU-Getopt-Notes.md).
+- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See [**GNU Getopt Notes**](GNU-Getopt-Notes).
