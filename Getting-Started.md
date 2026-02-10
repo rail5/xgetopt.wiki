@@ -9,11 +9,16 @@ XGetOpt is header-only: add `xgetopt.h` to your include path and `#include "xget
 
 ## Defining options
 
-Options are defined at compile time using the `XGETOPT_OPTION(...)` macro:
+Options are defined at compile time using the `XGetOpt::Option<...>` template:
 
 ```cpp
-XGETOPT_OPTION(shortopt, longopt, description, requirement)
-XGETOPT_OPTION(shortopt, longopt, description, requirement, arg_placeholder)
+constexpr XGetOpt::Option<'h', "help",
+	"Show this help message and exit",
+	XGetOpt::ArgumentRequirement::NoArgument> HelpOption;
+constexpr XGetOpt::Option<1001, "output",
+	"Specify output file",
+	XGetOpt::ArgumentRequirement::RequiredArgument,
+	"FILE"> OutputOption;
 ```
 
 Where:
@@ -26,14 +31,13 @@ Where:
 
 ## Creating a parser
 
-Use the `XGETOPT_PARSER(...)` macro:
+Create an `OptionParser` instance with your options as template parameters:
 
 ```cpp
-constexpr auto parser = XGETOPT_PARSER(
-	XGETOPT_OPTION('h', "help", "Display help", XGetOpt::NoArgument),
-	XGETOPT_OPTION('o', "output", "Write output to file", XGetOpt::RequiredArgument, "file"),
-	XGETOPT_OPTION(1001, "long-only", "Long option with no short form", XGetOpt::NoArgument)
-);
+constexpr XGetOpt::OptionParser<
+	XGetOpt::Option<'h', "help", "Show help", XGetOpt::ArgumentRequirement::NoArgument>,
+	XGetOpt::Option<1001, "output", "Specify output file", XGetOpt::ArgumentRequirement::RequiredArgument, "FILE">
+> parser;
 ```
 
 ## Parsing arguments

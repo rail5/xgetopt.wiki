@@ -7,7 +7,7 @@ XGetOpt is a **header-only, constexpr-first** C++20 library that wraps **GNU `ge
 
 ## Highlights
 
-- Compile-time option definitions (`XGETOPT_OPTION`)
+- Compile-time option definitions (`XGetOpt::Option<...>` template)
 - Compile-time help string generation (`OptionParser::getHelpString()`)
 - Runtime parsing that produces a strongly-typed result (`OptionSequence`)
 - Optional early-stop parsing via `parse_until<StopCondition>()`
@@ -19,10 +19,10 @@ XGetOpt is a **header-only, constexpr-first** C++20 library that wraps **GNU `ge
 #include <iostream>
 
 int main(int argc, char* argv[]) {
-	constexpr auto parser = XGETOPT_PARSER(
-		XGETOPT_OPTION('h', "help", "Show help", XGetOpt::NoArgument),
-		XGETOPT_OPTION('o', "output", "Output file", XGetOpt::RequiredArgument, "file")
-	);
+	constexpr XGetOpt::OptionParser<
+		XGetOpt::Option<'h', "help", "Show help", XGetOpt::NoArgument>,
+		XGetOpt::Option<'o', "output", "Output file", XGetOpt::RequiredArgument, "file">
+	> parser;
 
 	try {
 		auto options = parser.parse(argc, argv);
@@ -47,4 +47,4 @@ int main(int argc, char* argv[]) {
 
 - XGetOpt is intentionally tied to GNU `getopt_long` semantics.
 - XGetOpt does **not** attempt to be fully portable or Windows-compatible.
-- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See **GNU Getopt Notes**.
+- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See [**GNU Getopt Notes**](GNU-Getopt-Notes.md).

@@ -41,7 +41,7 @@ A key property is that for "Before..." stop conditions, the returned remainder b
 
 This is implemented by capturing the argv index examined on entry to each `getopt_long()` call rather than attempting to reason about how GNU `getopt` advances `optind` under clustering.
 
-See **Stop Conditions and Remainders** and **GNU Getopt Notes**.
+See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders.md) and [**GNU Getopt Notes**](GNU-Getopt-Notes.md).
 
 ## Error handling philosophy
 

@@ -2,37 +2,12 @@
 
 This page describes the public surface of XGetOpt.
 
-If you’re new: start with **Getting Started**.
+If you’re new: start with [**Getting Started**](Getting-Started.md).
 
 ## Namespaces
 
-- `XGetOpt`: public types and macros
+- `XGetOpt`: public types
 - `XGetOpt::Helpers`: internal helpers (not intended as stable API)
-
-## Macros
-
-### `XGETOPT_OPTION(...)`
-
-Creates a constexpr option definition.
-
-Supported forms:
-
-```cpp
-XGETOPT_OPTION(shortopt, longopt, description, requirement)
-XGETOPT_OPTION(shortopt, longopt, description, requirement, arg_placeholder)
-```
-
-See **Option**.
-
-### `XGETOPT_PARSER(...)`
-
-Creates an `OptionParser<...>` from a list of `XGETOPT_OPTION(...)` expressions.
-
-```cpp
-constexpr auto parser = XGETOPT_PARSER(
-	XGETOPT_OPTION('h', "help", "Show help", XGetOpt::NoArgument)
-);
-```
 
 ## Enums
 
@@ -59,15 +34,28 @@ enum StopCondition {
 };
 ```
 
-Used with `OptionParser::parse_until<>()`. See **Stop Conditions and Remainders**.
+Used with `OptionParser::parse_until<>()`. See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders.md).
 
 ## Types
 
 ### `Option<...>`
 
-A compile-time option definition. Instances are typically created via `XGETOPT_OPTION`.
+A compile-time option definition.
 
-Key properties:
+Example instantiation:
+
+```cpp
+constexpr XGetOpt::Option<'h', "help",
+	"Show this help message and exit",
+	XGetOpt::ArgumentRequirement::NoArgument> HelpOption;
+
+constexpr XGetOpt::Option<1001, "output",
+	"Specify output file",
+	XGetOpt::ArgumentRequirement::RequiredArgument,
+	"FILE"> OutputOption;
+```
+
+Template parameters:
 
 - `shortopt` (int): printable ASCII for short options, or an integer (commonly 1000+) for long-only options.
 - `longopt` (FixedString): string literal used for `--longopt`.
@@ -122,7 +110,16 @@ Notes:
 
 ### `OptionParser<...Options>`
 
-The main parser type.
+The main parser type. Must be instantiated with one or more `Option<...>` given as template parameters.
+
+Example instantiation:
+
+```cpp
+constexpr XGetOpt::OptionParser<
+	XGetOpt::Option<'h', "help", "Show help", XGetOpt::ArgumentRequirement::NoArgument>,
+	XGetOpt::Option<1001, "output", "Specify output file", XGetOpt::ArgumentRequirement::RequiredArgument, "FILE">
+> parser;
+```
 
 Methods:
 
@@ -138,4 +135,4 @@ Error behavior:
 
 Thread-safety:
 
-- Not thread-safe due to GNU `getopt` global state. See **GNU Getopt Notes**.
+- Not thread-safe due to GNU `getopt` global state. See [**GNU Getopt Notes**](GNU-Getopt-Notes.md).

@@ -5,10 +5,10 @@ This page contains a few patterns that XGetOpt supports well.
 ## 1) Basic parse with help
 
 ```cpp
-constexpr auto parser = XGETOPT_PARSER(
-	XGETOPT_OPTION('h', "help", "Show help", XGetOpt::NoArgument),
-	XGETOPT_OPTION('v', "verbose", "Verbose output", XGetOpt::NoArgument)
-);
+constexpr XGetOpt::OptionParser<
+	XGetOpt::Option<'h', "help", "Show help", XGetOpt::NoArgument>,
+	XGetOpt::Option<'v', "verbose", "Verbose output", XGetOpt::NoArgument>
+> parser;
 
 try {
 	auto options = parser.parse(argc, argv);
@@ -27,10 +27,10 @@ try {
 ## 2) Required and optional arguments
 
 ```cpp
-constexpr auto parser = XGETOPT_PARSER(
-	XGETOPT_OPTION('o', "output", "Output file", XGetOpt::RequiredArgument, "file"),
-	XGETOPT_OPTION('p', "parameter", "Optional parameter", XGetOpt::OptionalArgument)
-);
+constexpr XGetOpt::OptionParser<
+	XGetOpt::Option<'o', "output", "Output file", XGetOpt::RequiredArgument, "file">,
+	XGetOpt::Option<'p', "parameter", "Optional parameter", XGetOpt::OptionalArgument>
+> parser;
 
 auto options = parser.parse(argc, argv);
 
@@ -56,9 +56,9 @@ for (const auto& opt : options) {
 Use an integer `shortopt` value for long-only options:
 
 ```cpp
-constexpr auto parser = XGETOPT_PARSER(
-	XGETOPT_OPTION(1001, "long-only", "No short form", XGetOpt::NoArgument)
-);
+constexpr XGetOpt::OptionParser<
+	XGetOpt::Option<1001, "long-only", "No short form", XGetOpt::NoArgument>
+> parser;
 
 auto options = parser.parse(argc, argv);
 
