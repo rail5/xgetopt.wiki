@@ -34,6 +34,8 @@ Cons:
 
 - The views are borrowed; they depend on the lifetime of the original `argv` strings.
 
+In practice, `argv` is stable for the duration of `main`, i.e. the entire program runtime, so this is not a real limitation.
+
 ## Early-stop parsing (`parse_until`)
 
 XGetOpt supports early-stop parsing to make patterns like subcommands easier.
