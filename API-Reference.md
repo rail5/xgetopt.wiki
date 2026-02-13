@@ -90,7 +90,13 @@ Methods:
 - `void addOption(const ParsedOption&)` (internal use)
 - `void addNonOptionArgument(std::string_view)` (internal use)
 - `bool hasOption(int shortopt) const`
+  - Returns true if the given option was parsed.
 - `const std::vector<std::string_view>& getNonOptionArguments() const`
+  - Returns the collected non-option arguments.
+- `operator+=(const OptionSequence&)`
+  - Merges another `OptionSequence` into this one.
+- `operator+(OptionSequence, const OptionSequence&)`
+  - Returns a new `OptionSequence` that merges two sequences.
 
 ### `OptionRemainder`
 
