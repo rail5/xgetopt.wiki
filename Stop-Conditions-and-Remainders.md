@@ -27,7 +27,7 @@ This is implemented deterministically by capturing the argv index being examined
 ### `AllOptions`
 
 - Parses until `getopt_long()` returns `-1`.
-- All non-option arguments encountered (RETURN_IN_ORDER) are appended to `OptionSequence::getNonOptionArguments()`.
+- All non-option arguments encountered are appended to `OptionSequence::getNonOptionArguments()`.
 - Remainder is empty (`remainder.argc == 0`).
 
 This is what `OptionParser::parse()` uses internally.
@@ -109,4 +109,4 @@ if (rem.argc != 0) {
 
 - The `OptionRemainder` pointers are borrowed; no argv copying is performed.
 - The `--` terminator is handled by `getopt_long()`. All arguments after `--` are treated as non-option arguments, and added to `OptionSequence::getNonOptionArguments()`.
-- See [**Getopt Notes**](Getopt-Notes) for details about `RETURN_IN_ORDER`, option clustering, and global state.
+- See [**Getopt Notes**](Getopt-Notes) for details about `REQUIRE_ORDER`, option clustering, and global state.
