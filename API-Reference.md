@@ -135,4 +135,4 @@ Error behavior:
 
 Thread-safety:
 
-- Not thread-safe due to GNU `getopt` global state. See [**GNU Getopt Notes**](GNU-Getopt-Notes).
+- Not thread-safe due to `getopt` global state. See [**Getopt Notes**](Getopt-Notes).

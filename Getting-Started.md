@@ -3,7 +3,7 @@
 ## Requirements
 
 - C++20 compiler
-- GNU-compatible `getopt_long` (XGetOpt includes `<getopt.h>` and expects GNU `getopt_long` behavior)
+- `getopt_long` (XGetOpt includes `<getopt.h>` and expects conventional `getopt_long` behavior)
 
 XGetOpt is header-only: add `xgetopt.h` to your include path and `#include "xgetopt.h"`.
 
@@ -89,6 +89,6 @@ for (const auto& opt : options) {
 
 ## Potential pitfalls
 
-- XGetOpt relies on GNU `getopt_long` and `RETURN_IN_ORDER` behavior. It is not a POSIX-only implementation.
+- XGetOpt relies on `getopt_long` and `REQUIRE_ORDER` behavior. It is not a POSIX-only implementation.
 - Parsing uses global `getopt` state. Do not call `parse` concurrently from multiple threads.
 

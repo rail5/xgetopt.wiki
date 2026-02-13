@@ -2,9 +2,10 @@
 
 This page explains a few design choices in XGetOpt.
 
-## Why GNU `getopt_long()`?
+## Why `getopt_long()`?
 
-- It is widely available on GNU/Linux distributions.
+- It is available on every *nix-like platform.
+- It is battle-tested and robust.
 - It provides long options and optional args.
 - Its behavior is well-defined, documented, and generally expected by users.
 
@@ -39,9 +40,9 @@ XGetOpt supports early-stop parsing to make patterns like subcommands easier.
 
 A key property is that for "Before..." stop conditions, the returned remainder begins at the argv token that caused parsing to stop.
 
-This is implemented by capturing the argv index examined on entry to each `getopt_long()` call rather than attempting to reason about how GNU `getopt` advances `optind` under clustering.
+This is implemented by capturing the argv index examined on entry to each `getopt_long()` call rather than attempting to reason about how `getopt` advances `optind` under clustering.
 
-See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders) and [**GNU Getopt Notes**](GNU-Getopt-Notes).
+See [**Stop Conditions and Remainders**](Stop-Conditions-and-Remainders) and [**Getopt Notes**](Getopt-Notes).
 
 ## Error handling philosophy
 

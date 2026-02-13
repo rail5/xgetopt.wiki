@@ -1,9 +1,9 @@
 # XGetOpt Wiki
 
-XGetOpt is a **header-only, constexpr-first** C++20 library that wraps **GNU `getopt_long`** behind a more convenient, compile-time-friendly interface.
+XGetOpt is a **header-only, constexpr-first** C++20 library that wraps **`getopt_long`** behind a more convenient, compile-time-friendly interface.
 
 - Source header: `xgetopt.h`
-- Intended platforms: GNU libc environments (and any libc providing GNU-compatible `getopt_long`).
+- Intended platforms: *nix-like systems with `getopt_long` support
 
 ## Highlights
 
@@ -45,6 +45,7 @@ int main(int argc, char* argv[]) {
 
 ## Scope and non-goals
 
-- XGetOpt is intentionally tied to GNU `getopt_long` semantics.
-- XGetOpt does **not** attempt to be fully portable or Windows-compatible.
-- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See [**GNU Getopt Notes**](GNU-Getopt-Notes).
+- XGetOpt is intentionally tied to `getopt_long` semantics.
+- Support for non-GNU systems is *best-effort*, not guaranteed.
+- XGetOpt does **not** attempt to be Windows-compatible.
+- Parsing uses `getopt` global state (`optind`, `optarg`, `optopt`, `opterr`). See [**Getopt Notes**](Getopt-Notes).
