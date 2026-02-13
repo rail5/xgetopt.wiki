@@ -26,7 +26,7 @@ This is implemented deterministically by capturing the argv index being examined
 
 ### `AllOptions`
 
-- Parses until `getopt_long()` returns `-1`.
+- Parses until all arguments are processed, including non-option arguments and everything after `--`.
 - All non-option arguments encountered are appended to `OptionSequence::getNonOptionArguments()`.
 - Remainder is empty (`remainder.argc == 0`).
 
