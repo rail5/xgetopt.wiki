@@ -108,3 +108,13 @@ if (rem.argc != 0) {
 	// decide how to handle: show help, fallback parser, etc.
 }
 ```
+
+## 6) Default values for non-required options
+
+```cpp
+auto options = parser.parse(argc, argv);
+
+std::string_view output = options.getArgumentFor('o').value_or("default.txt");
+
+std::cout << "output=" << output << "\n";
+```

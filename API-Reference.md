@@ -91,6 +91,8 @@ Methods:
 - `void addNonOptionArgument(std::string_view)` (internal use)
 - `bool hasOption(int shortopt) const`
   - Returns true if the given option was parsed.
+- `std::optional<std::string_view> getArgumentFor(int shortopt) const`
+  - Returns the argument for the given option if it was parsed, or `std::nullopt` if the option was not present or has no argument.
 - `const std::vector<std::string_view>& getNonOptionArguments() const`
   - Returns the collected non-option arguments.
 - `operator+=(const OptionSequence&)`
